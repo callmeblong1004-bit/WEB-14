@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order received — LIB</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">LIB — Thank you for your order</div>
+  <header class="site-header inner-header"><a class="logo" href="index.html">LIB</a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="shop.html">Catalog</a><a href="index.html#story">About Us</a><a href="index.html#footer">Contact</a></nav>
+    <div class="tools"><a href="shop.html">Continue shopping</a></div></header>
+  <main class="page-main success-page">
+    <div class="success-mark">✓</div><div class="kicker">Order received</div><h1 class="page-title">Thank you.</h1>
+    <p>LIB đã nhận thông tin đặt hàng của bạn.</p>
+    <div id="successDetails" class="success-details"></div>
+    <a href="shop.html" class="cta dark-cta">Continue shopping</a>
+  </main>
+  <script src="js/cart.js"></script><script src="js/main.js"></script><script>
+    const order = JSON.parse(sessionStorage.getItem("libLastOrder") || "null");
+    const box = document.getElementById("successDetails");
+    if (order) {
+      box.innerHTML = `<p><strong>Mã đơn hàng:</strong> ${order.id}</p><p><strong>Người nhận:</strong> ${escapeHTML(order.customer.fullName)}</p><p><strong>Thanh toán:</strong> ${escapeHTML(order.payment)}</p><p><strong>Tổng tiền:</strong> ${formatPrice(order.total)}</p>`;
+    } else {
+      box.innerHTML = "<p>Không tìm thấy thông tin đơn hàng trong phiên hiện tại.</p>";
+    }
+    function escapeHTML(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  </script>
+</body></html>
